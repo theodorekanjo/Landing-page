@@ -116,7 +116,7 @@ p a, .link { color: var(--paper); text-underline-offset: 4px; text-decoration-th
 .deal, .vow { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px clamp(36px, 6vw, 110px); align-items: end; }
 .price { font: 400 clamp(104px, 14.4vw, 270px)/.84 var(--display); white-space: nowrap; margin-left: -.03em; } .price em { font-style: normal; color: var(--verde-bright); }
 .deal ul { font-size: 21px; } .deal li { padding: 15px 0 13px; border-top: 1px solid var(--hair); } .deal li:last-child { border-bottom: 1px solid var(--hair); }
-.vow { margin-top: 90px; padding-top: 60px; border-top: 1px solid var(--champagne); } .vow .lede { margin-top: 0; } .vow .cta { margin-top: 26px; } .note { margin-top: 16px; font-style: italic; color: var(--mist-light); }
+.vow { margin-top: 90px; padding-top: 60px; border-top: 1px solid var(--champagne); } .vow .lede { margin-top: 0; } .vow .cta { margin-top: 26px; } .terms { margin-top: 14px; max-width: 46ch; color: var(--mist-light); } .note { margin-top: 16px; font-style: italic; color: var(--mist-light); }
 .quiet { background: none; color: var(--paper); border: 1px solid var(--champagne); transition: background-color .4s; } .quiet:hover { background: rgba(214, 197, 154, .14); }
 .monthly { margin-top: 80px; padding-top: 26px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; font-size: 21px; } .monthly b { font: 400 40px/1.05 var(--display); }
 
