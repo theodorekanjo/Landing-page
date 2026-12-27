@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; 
 
 /* ---- type */
 h1, h2 { font: 400 clamp(58px, 7.7vw, 132px)/.95 var(--display); letter-spacing: -.004em; text-wrap: balance; margin-left: -.02em; max-width: 11em; }
-h1 { font-size: clamp(72px, 11.4vw, 200px); max-width: none; }
+h1 { font-size: clamp(72px, 9.8vw, 184px); max-width: none; }
 h1 em, h2 em { font-style: normal; color: var(--verde-bright); }
 .label { font-style: italic; font-size: 21px; color: var(--champagne); margin-bottom: 14px; }
 .lede { margin-top: 24px; max-width: 46ch; font-weight: 300; font-size: 21px; color: var(--mist-light); }
@@ -77,8 +77,8 @@ p a, .link { color: var(--paper); text-underline-offset: 4px; text-decoration-th
 .go p { font-style: italic; color: var(--mist-light); max-width: 40ch; }
 
 /* ---- hero */
-.hero { padding-top: 26px; }
-.demo { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; max-height: 76vh; margin-top: 46px; border-radius: 16px; overflow: hidden; background: var(--lacquer-deep) url("pics/wide.webp") center / cover; text-align: center; }
+.hero { padding-top: 10px; } .hero .label { margin-bottom: 8px; } .hero .lede { margin-top: 18px; max-width: none; }
+.demo { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; max-height: 76vh; margin-top: 30px; border-radius: 16px; overflow: hidden; background: var(--lacquer-deep) url("pics/wide.webp") center / cover; text-align: center; }
 .demo::before { content: ""; position: absolute; inset: 0; background: rgba(10, 29, 21, .5); transition: background .4s; } .demo:hover::before { background: rgba(10, 29, 21, .34); }
 .demo span { position: relative; font: 400 clamp(54px, 8vw, 130px)/1 var(--display); } .demo small { display: block; font: italic 400 16px/1.5 var(--text); color: var(--paper); }
 .demo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
