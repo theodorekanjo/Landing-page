@@ -44,5 +44,5 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 
 /* the demo: nothing is asked of YouTube until the person presses play */
 const demo = $(".demo");
-demo.addEventListener("click", () => { const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${demo.dataset.youtube}?autoplay=1&rel=0`; f.title = "Moltiplaya demo"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; demo.replaceChildren(f); }, { once: true });
+demo.addEventListener("click", () => { const f = document.createElement("iframe"); f.src = `https://www.youtube.com/embed/${demo.dataset.youtube}?autoplay=1&rel=0`; f.title = "Moltiplaya demo"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; const d = document.createElement("div"); d.className = "demo"; d.append(f); demo.replaceWith(d); f.focus(); }, { once: true });   /* a player inside a button takes no clicks in some browsers, so it gets its own box */
 })();
