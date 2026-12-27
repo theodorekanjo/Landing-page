@@ -66,6 +66,6 @@ form.addEventListener("submit", async (e) => {
   } catch { out = {}; }
   send.disabled = false;
   if (out.ok === true) { form.hidden = true; opener.hidden = true; form.reset(); tell("You are on the list.", "good"); told.focus(); }
-  else tell(out.message || "That did not save. Please write to theo@oneway-systems.com and Theo will add you.", "bad");
+  else { tell(out.message || "That did not save. Please write to theo@oneway-systems.com and Theo will add you.", "bad"); told.scrollIntoView({ block: "center" }); }
 });
 })();
