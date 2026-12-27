@@ -135,10 +135,10 @@ p a, .link { color: var(--paper); text-underline-offset: 4px; text-decoration-th
 @media (max-width: 820px) {
   .top { gap: 14px; min-height: 76px; } .top .opt { display: none; } .top .try { font-size: 25px; padding: 3px 14px 0; } .brand { font-size: 18px; gap: 8px; } .brand svg { width: 26px; }
   h1 { font-size: min(18.6vw, 104px); } h2 { font-size: min(14.6vw, 84px); } .lede, .row > span { font-size: 19px; }
-  .cta { width: 100%; padding: 0 22px; } .cta b { font-size: 38px; } .demo { margin-top: 34px; }
+  .cta { width: 100%; padding: 0 22px; gap: 18px; } .cta b { font-size: 38px; } .demo { margin-top: 34px; }
   .part { margin-top: 44px; grid-template-columns: repeat(3, 1fr); } .slice:nth-child(n+4) { display: none; } .pre:not(.go5) .slice { transform: translateX(calc((1 - var(--i)) * var(--g))); } .slice .wide { background-position: calc(14% + var(--i) * 25%) 0; } .part .num { font-size: 38px; left: 9px; top: 8px; }
   .band { padding-top: 96px; } .close { margin-top: 100px; padding-top: 76px; padding-bottom: 76px; } .offer { margin-top: 84px; padding-top: 72px; padding-bottom: 40px; } .deal, .vow { grid-template-columns: 1fr; } .price { font-size: min(27vw, 190px); } .vow { margin-top: 60px; padding-top: 48px; } .monthly { margin-top: 56px; }
-  .steps { grid-template-columns: 1fr; gap: 34px; } .row { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 34px; } .row { grid-template-columns: minmax(0, 1fr); } .free .cta { margin-top: 12px; }
   .versus, .versus tbody, .versus tr, .versus td, .versus th { display: block; width: auto !important; } .versus thead { display: none; } .versus tr { border-top: 1px solid var(--hair); padding: 16px 0; } .versus th, .versus td { border: 0; padding: 2px 0; } .versus td::before { content: attr(data-l) ": "; color: var(--mist); font-weight: 300; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; } }
