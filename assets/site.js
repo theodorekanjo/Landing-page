@@ -45,4 +45,27 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 /* the demo: nothing is asked of YouTube until the person presses play */
 const demo = $(".demo");
 demo.addEventListener("click", () => { const f = document.createElement("iframe"); f.src = `https://www.youtube.com/embed/${demo.dataset.youtube}?autoplay=1&rel=0`; f.title = "Moltiplaya demo"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; const d = document.createElement("div"); d.className = "demo"; d.append(f); demo.replaceWith(d); f.focus(); }, { once: true });   /* a player inside a button takes no clicks in some browsers, so it gets its own box */
+
+/* the waitlist: sent to Theo's n8n, which adds one row to a Google Sheet. "Saved" is said only when that row is in */
+const form = $("#waitlist"), opener = $("[aria-controls=waitlist]"), told = $(".said-so");
+const tell = (words, kind) => { told.className = "said-so " + (kind || ""); told.textContent = words; };
+opener.addEventListener("click", () => { form.hidden = !form.hidden; opener.setAttribute("aria-expanded", !form.hidden); if (!form.hidden) form.elements.name.focus(); });
+form.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); if (told.classList.contains("bad")) tell(""); });
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { name, email } = form.elements, send = form.querySelector(".cta");
+  if (send.disabled) return;
+  const wrong = !name.value.trim() ? [name, "Please add your name."] : !email.value.trim() || !email.validity.valid ? [email, "Please check your email address."] : null;
+  if (wrong) { wrong[0].setAttribute("aria-invalid", "true"); wrong[0].focus(); return tell(wrong[1], "bad"); }
+  send.disabled = true; tell("Saving your place…");
+  let out = {};
+  try {
+    const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 25000);
+    const r = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)), signal: stop.signal });
+    out = await r.json(); clearTimeout(wait);
+  } catch { out = {}; }
+  send.disabled = false;
+  if (out.ok === true) { form.hidden = true; opener.hidden = true; form.reset(); tell("You are on the list.", "good"); told.focus(); }
+  else tell(out.message || "That did not save. Please write to theo@oneway-systems.com and Theo will add you.", "bad");
+});
 })();

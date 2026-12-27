@@ -99,7 +99,16 @@
 <section class="band wrap">
   <p class="label">Who builds it</p>
   <blockquote class="said">I'm Theodore Kanjo. I build systems that run on their own. One processed <b>30,000+ applications</b> with no manual data entry. Another cut a five-day outreach job to <b>ten minutes</b>. Moltiplaya is the same idea, pointed at your videos.</blockquote>
-  <div class="row"><b>Post graphics, not video?</b><span>The Content Engine turns what is true about your business into posts in your voice. Opening soon.</span><a class="link" href="mailto:theo@oneway-systems.com?subject=Content%20Engine%20waitlist&amp;body=My%20website%3A%20%0A%0AWho%20I%20sell%20to%3A%20">Join the waitlist</a></div>
+  <div class="row wait"><b>Post graphics, not video?</b><span>The Content Engine turns what is true about your business into posts in your voice. Opening soon.</span><button class="link" type="button" aria-expanded="false" aria-controls="waitlist">Join the waitlist</button>
+    <form id="waitlist" action="https://theodorekanjo.app.n8n.cloud/webhook/content-engine-waitlist" method="post" hidden novalidate>
+      <label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+      <label>Your website <i>if you have one</i><input name="website" type="text" autocomplete="url" inputmode="url" maxlength="200"></label>
+      <p class="trap" aria-hidden="true"><label>Leave this empty<input name="leave_empty" type="text" tabindex="-1" autocomplete="off"></label></p>
+      <button class="cta" type="submit"><b>Join the waitlist</b><svg viewBox="0 0 62 14" aria-hidden="true"><path d="M0 7h61M55 1l6 6-6 6"/></svg></button>
+      <p class="note">Theo uses this to tell you when the Content Engine opens and to learn about your business. To be taken off the list, write to theo@oneway-systems.com.</p>
+    </form>
+    <p class="said-so" role="status" tabindex="-1"></p></div>
 </section>
 
 <!-- ============ QUESTIONS ============ -->
